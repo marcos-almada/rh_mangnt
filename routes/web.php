@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\User;
 use Illuminate\Mail\Message;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Route;
@@ -14,4 +15,11 @@ Route::get('/email', function () {
     });
 
     echo 'Email de teste enviado com sucesso!';
+});
+
+Route::get('/admin', function () {
+    $admin = User::with('detail', 'department')->find(1);
+
+    dd($admin->toArray());
+
 });
