@@ -10,9 +10,16 @@ body {
     background-color: #dad5d5c7;
 }
 
+.btn-color-1 {
+    background-color: #01075e;
+    color: #fff;
+}
+
 .name-color-1 {
     color: #01075e;
 }
+
+
 
 .header-border-bottom-arredonded {
     /* border-bottom: 5px solid #000; */
