@@ -10,7 +10,7 @@
 
     <hr>
 
-    <a href="#" class=""><i class="fas fa-cog me-3"></i>Perfil</a>
+    <a href="{{ route('user.profile') }}" class=""><i class="fas fa-cog me-3"></i>Perfil</a>
 
     <hr>
 

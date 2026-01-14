@@ -25,9 +25,7 @@
         {{-- incluir a side-bar component --}}
         <x-side-bar />
 
-        <div class="m-3 p-3">
-            {{ $slot }}
-        </div>
+        {{ $slot }}
 
     </div>
 
