@@ -6,10 +6,12 @@
         dump(auth()->user());
     @endphp --}}
 
-    <div class="bg-white p-5 rounded-lg shadow-md text-center">
-        <h1>Usuário: {{ auth()->user()->name }}</h1>
-        <h2>Email: {{ auth()->user()->email }}</h2>
+    @can('admin')
 
-    </div>
+        <div class="alert alert-info text-center">
+            <strong>Bem-vindo, Administrador!</strong> Você tem acesso total ao sistema.
+        </div>
+
+    @endcan
 
 </x-layout-app>
