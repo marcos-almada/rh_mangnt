@@ -6,6 +6,19 @@ body {
     background-color: #000000;
 }
 
+.bg-color-2 {
+    background-color: #dad5d5c7;
+}
+
+.name-color-1 {
+    color: #01075e;
+}
+
+.header-border-bottom-arredonded {
+    /* border-bottom: 5px solid #000; */
+    border-radius: 0px 0px 15px 15px;
+}
+
 .sidebar {
     background-color: #bbb;
     padding: 20px;

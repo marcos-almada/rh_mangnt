@@ -8,7 +8,4 @@ Route::middleware('auth')->group(function () {
     Route::view('/home', 'home')->name('home');
 });
 
-Route::get('/logout', function () {
-    Auth::logout();
-    return redirect()->route('login');
-})->name('logout');
+

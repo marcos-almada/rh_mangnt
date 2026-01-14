@@ -18,6 +18,7 @@
 
 <body>
 
+    <x-user-bar></x-user-bar>
 
     {{ $slot }}
 
