@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Models\User;
+use Illuminate\Auth\Access\Response;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 
@@ -28,8 +29,10 @@ class AppServiceProvider extends ServiceProvider
         //----------------------------------
 
         //Definir uma gate para verificar se o usuário é administrador
-        Gate::define('admin', function (User $user) {
-            return $user->role === 'admin';
+        Gate::define('admin', function ($user) {
+            return $user->role === 'admin'
+                ? Response::allow()
+                : Response::deny('Você não tem permissão para acessar esta página.');
         });
     }
 }

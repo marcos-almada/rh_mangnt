@@ -9,12 +9,12 @@
         @if ($departments->count() == 0)
             <div class="text-center my-5">
                 <p>Nenhum departamento encontrado.</p>
-                <a href="#" class="btn btn-color-1">Criar um novo departamento</a>
+                <a href="{{ route('departments.create') }}" class="btn btn-color-1">Criar um novo departamento</a>
             </div>
         @else
 
             <div class="mb-3">
-                <a href="#" class="btn btn-color-1 ">Criar um novo departamento</a>
+                <a href="{{ route('departments.create') }}" class="btn btn-color-1 ">Criar um novo departamento</a>
             </div>
 
             <table class="table w-50" id="table">
@@ -36,6 +36,12 @@
                     @endforeach
                 </tbody>
             </table>
+        @endif
+
+        @if (session('success'))
+            <div class="alert alert-success mt-3 w-50">
+                {{ session('success') }}
+            </div>
         @endif
 
 

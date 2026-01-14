@@ -9,6 +9,8 @@ class Department extends Model
 {
     //
     use HasFactory;
+    // Definindo os campos que podem ser preenchidos via atribuição em massa
+    protected $fillable = ['name'];
 
     public function users ()
     {

@@ -20,4 +20,24 @@ class DepartmentController extends Controller
         $departments = Department::all();
         return view('department.departments', compact('departments'));
     }
+
+    public function create()
+    {
+        Gate::authorize('admin');
+
+        return view('department.create-department');
+    }
+
+    public function store(Request $request)
+    {
+        Gate::authorize('admin');
+
+        $validated = $request->validate([
+            'name' => 'required|string|min:2|max:255|unique:departments,name',
+        ]);
+
+        Department::create($validated);
+
+        return redirect()->route('departments')->with('success', 'Departamento criado com sucesso!');
+    }
 }
