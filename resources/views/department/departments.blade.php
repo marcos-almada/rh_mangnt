@@ -24,12 +24,22 @@
                 </thead>
                 <tbody>
                     @foreach ($departments as $department)
+
                         <tr>
                             <td>{{ $department->name }}</td>
                             <td>
+
                                 <div class="d-flex gap-3 justify-content-end">
-                                    <a href="#" class="btn btn-sm btn-outline-dark"><i class="fa-regular fa-pen-to-square me-2"></i>Editar</a>
-                                    <a href="#" class="btn btn-sm btn-outline-dark"><i class="fa-regular fa-trash-can me-2"></i>Excluir</a>
+                                    @if ($department->id === 1)
+                                        <i class="fa-solid fa-lock"></i>
+                                    @else
+                                        <a href="{{ route('departments.edit', $department->id) }}" class="btn btn-sm btn-outline-dark"><i class="fa-regular fa-pen-to-square me-2"></i>Editar</a>
+                                        <a href="#" class="btn btn-sm btn-outline-dark"><i class="fa-regular fa-trash-can me-2"></i>Excluir</a>
+                                    @endif
+                                </div>
+
+                                <div class="d-flex gap-3 justify-content-end">
+
                                 </div>
                             </td>
                         </tr>

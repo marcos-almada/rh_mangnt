@@ -40,4 +40,28 @@ class DepartmentController extends Controller
 
         return redirect()->route('departments')->with('success', 'Departamento criado com sucesso!');
     }
+
+    public function editDepartment($id)
+    {
+        Gate::authorize('admin');
+
+        $department = Department::findOrFail($id);
+        return view('department.edit-department', compact('department'));
+    }
+
+    public function updateDepartment(Request $request, $id)
+    {
+        Gate::authorize('admin');
+
+        $department = Department::findOrFail($id);
+
+        $validated = $request->validate([
+            'name' => 'required|string|min:2|max:255|unique:departments,name,' . $department->id,
+        ]);
+
+        $department->update($validated);
+
+        return redirect()->route('departments')->with('success', 'Departamento atualizado com sucesso!');
+    }
+
 }
