@@ -1,6 +1,6 @@
 <div class="col-3">
     <div class="border p-5 shadow-sm">
-        <form action="#" method="post">
+        <form action="{{ route('user.profile.update-user-data') }}" method="post">
             @csrf
 
             <h3>Alterar dados do usuário</h3>
@@ -27,15 +27,9 @@
 
         </form>
 
-        @if (session('error'))
-            <div class="alert alert-danger mt-3">
-                {{ session('error') }}
-            </div>
-        @endif
-
-        @if (session('success'))
+        @if (session('success_change_data'))
             <div class="alert alert-success mt-3">
-                {{ session('success') }}
+                {{ session('success_change_data') }}
             </div>
         @endif
     </div>

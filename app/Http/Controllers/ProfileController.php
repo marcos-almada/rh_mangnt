@@ -46,4 +46,31 @@ class ProfileController extends Controller
 
     }
 
+    public function updateUserData(Request $request)
+    {
+        // validar formulário
+        $request->validate([
+            'name' => 'required|min:3|max:255',
+            'email' => 'required|email|max:255|unique:users,email,' . $request->user()->id,
+        ],
+        [
+            'name.required' => 'O campo nome é obrigatório.',
+            'name.min' => 'O campo nome deve ter no mínimo 3 caracteres.',
+            'name.max' => 'O campo nome deve ter no máximo 255 caracteres.',
+            'email.required' => 'O campo email é obrigatório.',
+            'email.email' => 'O campo email deve ser um endereço de email válido.',
+            'email.max' => 'O campo email deve ter no máximo 255 caracteres.',
+            'email.unique' => 'O email já está em uso por outro usuário.',
+        ]);
+
+        $user = $request->user();
+
+        // Atualizar os dados do usuário no banco de dados
+        $user->name = $request->name;
+        $user->email = $request->email;
+        $user->save();
+
+        return redirect()->back()->with('success_change_data', 'Dados do usuário atualizados com sucesso.');
+    }
+
 }
