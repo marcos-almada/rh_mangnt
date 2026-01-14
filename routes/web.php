@@ -10,6 +10,7 @@ Route::middleware('auth')->group(function () {
 
     // User Profile Route
     Route::get('/profile', [ProfileController::class, 'index'])->name('user.profile');
+    Route::post('/profile/update-password', [ProfileController::class, 'updatePassword'])->name('user.profile.update-password');
 });
 
 
