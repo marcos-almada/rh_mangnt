@@ -49,5 +49,10 @@ class FortifyServiceProvider extends ServiceProvider
         Fortify::loginView(function () {
             return view('Auth.login');
         });
+
+        // forgot password view
+        Fortify::requestPasswordResetLinkView(function () {
+            return view('Auth.forgot-password');
+        });
     }
 }
