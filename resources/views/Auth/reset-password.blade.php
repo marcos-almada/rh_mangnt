@@ -15,10 +15,12 @@
                     <form action="{{ route('password.update') }}" method="post">
                         @csrf
 
-                        <div class="mb-3">
+                        <input type="hidden" name="token" value="{{ $token }}">
+
+                        {{-- <div class="mb-3"> --}}
                             {{-- <label for="email">Email</label> --}}
                             <input type="hidden" class="form-control" id="email" name="email" value="{{ request('email') }}">
-                        </div>
+                        {{-- </div> --}}
 
                         <div class="mb-3">
                             <label for="password">Senha</label>
@@ -31,9 +33,9 @@
                         </div>
 
                         <div class="mb-3">
-                            <label for="password_confirmation ">Confirmar Senha</label>
-                            <input type="password" class="form-control" id="password_confirmation " name="password_confirmation ">
-                            @error('password_confirmation ')
+                            <label for="password_confirmation">Confirmar Senha</label>
+                            <input type="password" class="form-control" id="password_confirmation" name="password_confirmation">
+                            @error('password_confirmation')
                                 <div class="text-danger">
                                     {{ $message}}
                                 </div>
@@ -46,6 +48,13 @@
                         </div>
 
                     </form>
+                    @error(session('status'))
+
+                                <div class="text-danger">
+                                    {{ $message}}
+                                </div>
+
+                    @enderror
 
                 </div>
 
