@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Department;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -24,6 +25,9 @@ class RHUserController extends Controller
     {
         Gate::authorize('admin');
 
-        return view('colaboradores.create-rh-user');
+        // busca departamentos para popular o select nform a view
+        $departments = Department::all();
+
+        return view('colaboradores.create-rh-user', compact('departments'));
     }
 }

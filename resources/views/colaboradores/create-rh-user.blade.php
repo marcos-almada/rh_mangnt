@@ -31,6 +31,19 @@
                             @enderror
                         </div>
 
+                        <div class="mb-3">
+                            <label for="select_department">Departamento</label>
+                            <select class="form-select" id="department" name="department">
+                                @foreach ($departments as $department)
+                                    <option value="{{ $department->id }}">{{ $department->name }}</option>
+                                @endforeach
+                            </select>
+                            @error('department')
+                                <div class="text-danger">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+
                         <p class="mb-3">Perfil: <strong>Recursos Humanos</strong></p>
 
                         <div class="mb-3">
