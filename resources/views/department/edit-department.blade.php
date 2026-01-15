@@ -19,7 +19,7 @@
             </div>
 
             <div class="mb-3">
-                <a href="{{ route('departments') }}" class="btn btn-secondary me-2">Cancelar</a>
+                <a href="{{ route('departments.index') }}" class="btn btn-secondary me-2">Cancelar</a>
                 <button type="submit" class="btn btn-primary">Atualizar Departamento</button>
             </div>
 

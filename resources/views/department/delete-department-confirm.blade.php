@@ -10,7 +10,7 @@
 
     <div class="text-center">
         <h3 class="my-5">{{ $department->name }}</h3>
-        <a href="{{ route('departments') }}" class="btn btn-secondary px-5">Não</a>
+        <a href="{{ route('departments.index') }}" class="btn btn-secondary px-5">Não</a>
         <form action="{{ route('departments.destroy', encrypt($department->id)) }}" method="POST" class="d-inline">
             @csrf
             @method('DELETE')

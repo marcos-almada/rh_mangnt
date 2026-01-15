@@ -4,8 +4,8 @@
 
     @can('admin')
         <a href="#" class=""><i class="fas fa-users me-3"></i>Colaboradores</a>
-        <a href="#" class=""><i class="fas fa-user-gear me-3"></i>RH Colaboradores</a>
-        <a href="{{ route('departments') }}" class=""><i class="fas fa-industry me-3"></i>Departamentos</a>
+        <a href="{{ route('rh-users.index') }}" class=""><i class="fas fa-user-gear me-3"></i>RH Colaboradores</a>
+        <a href="{{ route('departments.index') }}" class=""><i class="fas fa-industry me-3"></i>Departamentos</a>
     @endcan
 
     <hr>

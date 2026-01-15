@@ -39,7 +39,7 @@ class DepartmentController extends Controller
 
         Department::create($validated);
 
-        return redirect()->route('departments')->with('success', 'Departamento criado com sucesso!');
+        return redirect()->route('departments.index')->with('success', 'Departamento criado com sucesso!');
     }
 
     public function edit($id)
@@ -51,7 +51,7 @@ class DepartmentController extends Controller
         // verificar se é o id do ADN, que nao es permitido editar
         // oque é intval? é uma função que converte uma string em um número inteiro
         if(intval($id) === 1){
-            return redirect()->route('departments');
+            return redirect()->route('departments.index');
         }
 
         $department = Department::findOrFail($id);
@@ -65,7 +65,7 @@ class DepartmentController extends Controller
         $department = Department::findOrFail($id);
 
         if(intval($id) === 1){
-            return redirect()->route('departments');
+            return redirect()->route('departments.index');
         }
 
         $validated = $request->validate([
@@ -74,7 +74,7 @@ class DepartmentController extends Controller
 
         $department->update($validated);
 
-        return redirect()->route('departments')->with('success', 'Departamento atualizado com sucesso!');
+        return redirect()->route('departments.index')->with('success', 'Departamento atualizado com sucesso!');
     }
 
     public function delete($id)
@@ -84,7 +84,7 @@ class DepartmentController extends Controller
         $id = decrypt($id);
 
         if(intval($id) === 1){
-            return redirect()->route('departments');
+            return redirect()->route('departments.index');
         }
 
         $department = Department::findOrFail($id);
@@ -99,14 +99,14 @@ class DepartmentController extends Controller
         $id = decrypt($id);
 
         if(intval($id) === 1){
-            return redirect()->route('departments');
+            return redirect()->route('departments.index');
         }
 
         $department = Department::findOrFail($id);
 
         $department->delete();
 
-        return redirect()->route('departments')->with('success', 'Departamento excluído com sucesso!');
+        return redirect()->route('departments.index')->with('success', 'Departamento excluído com sucesso!');
     }
 
 }
