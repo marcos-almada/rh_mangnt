@@ -1,4 +1,4 @@
-<div class="d-flex flex-column sidebar pt-4">
+<div class="d-flex flex-column sidebar bg-color-3 vh-100 bg-color-sidebar">
 
     <a href="{{ route('home') }}"><i class="fas fa-home me-3"></i>Home</a>
 

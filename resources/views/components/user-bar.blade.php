@@ -1,4 +1,4 @@
-<div class="d-flex justify-content-between bg-color-2 text-white py-2 px-3 header-border-bottom-arredonded">
+<div class="d-flex justify-content-between bg-color-user-bar text-white py-2 px-3">
 
     <!-- logo -->
     <div class="d-flex align-items-center">
