@@ -45,6 +45,14 @@ class DepartmentController extends Controller
     {
         Gate::authorize('admin');
 
+        $id = decrypt($id);
+
+        // verificar se é o id do ADN, que nao es permitido editar
+        // oque é intval? é uma função que converte uma string em um número inteiro
+        if(intval($id) === 1){
+            return redirect()->route('departments');
+        }
+
         $department = Department::findOrFail($id);
         return view('department.edit-department', compact('department'));
     }
@@ -54,6 +62,10 @@ class DepartmentController extends Controller
         Gate::authorize('admin');
 
         $department = Department::findOrFail($id);
+
+        if(intval($id) === 1){
+            return redirect()->route('departments');
+        }
 
         $validated = $request->validate([
             'name' => 'required|string|min:2|max:255|unique:departments,name,' . $department->id,

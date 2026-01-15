@@ -5,7 +5,8 @@
         <h3>Editar Departamento</h3>
         <hr>
 
-        <form action="{{ route('departments.store') }}" method="post">
+        <form action="{{ route('departments.update', $department->id) }}" method="post">
+            @method('put')
             @csrf
 
             <input type="hidden" name="id" value="{{ $department->id }}">
@@ -19,7 +20,7 @@
 
             <div class="mb-3">
                 <a href="{{ route('departments') }}" class="btn btn-secondary me-2">Cancelar</a>
-                <button type="submit" class="btn btn-primary">Criar Departamento</button>
+                <button type="submit" class="btn btn-primary">Atualizar Departamento</button>
             </div>
 
         </form>

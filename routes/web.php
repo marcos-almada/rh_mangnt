@@ -19,7 +19,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/departments/create', [DepartmentController::class, 'create'])->name('departments.create');
     Route::post('/departments/store', [DepartmentController::class, 'store'])->name('departments.store');
     Route::get('/departments/edit-department/{id}', [DepartmentController::class, 'editDepartment'])->name('departments.edit');
-    Route::post('/departments/update-department/{id}', [DepartmentController::class, 'updateDepartment'])->name('departments.update');
+    Route::put('/departments/update-department/{id}', [DepartmentController::class, 'updateDepartment'])->name('departments.update');
 });
 
 
