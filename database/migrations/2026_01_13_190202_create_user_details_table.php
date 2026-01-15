@@ -13,7 +13,9 @@ return new class extends Migration
     {
         Schema::create('user_details', function (Blueprint $table) {
             $table->id();
-            $table->bigInteger('user_id');
+            $table->foreignId('user_id')
+                        ->constrained('users')
+                        ->cascadeOnDelete();
             $table->string('address', 100);
             $table->string('cep', 10);
             $table->string('city', 50);

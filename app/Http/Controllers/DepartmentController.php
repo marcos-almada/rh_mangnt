@@ -10,6 +10,8 @@ use Illuminate\View\View;
 
 class DepartmentController extends Controller
 {
+    const LOCKED_IDS = [1, 2];
+
     public function index()
     {
         // gate de autorização
@@ -50,7 +52,7 @@ class DepartmentController extends Controller
 
         // verificar se é o id do ADN, que nao es permitido editar
         // oque é intval? é uma função que converte uma string em um número inteiro
-        if(intval($id) === 1){
+        if($this->isSystemDepartment(intval($id))){
             return redirect()->route('departments.index');
         }
 
@@ -64,7 +66,7 @@ class DepartmentController extends Controller
 
         $department = Department::findOrFail($id);
 
-        if(intval($id) === 1){
+        if($this->isSystemDepartment(intval($id))){
             return redirect()->route('departments.index');
         }
 
@@ -83,7 +85,7 @@ class DepartmentController extends Controller
 
         $id = decrypt($id);
 
-        if(intval($id) === 1){
+        if($this->isSystemDepartment(intval($id))){
             return redirect()->route('departments.index');
         }
 
@@ -98,7 +100,7 @@ class DepartmentController extends Controller
 
         $id = decrypt($id);
 
-        if(intval($id) === 1){
+        if($this->isSystemDepartment(intval($id))){
             return redirect()->route('departments.index');
         }
 
@@ -107,6 +109,11 @@ class DepartmentController extends Controller
         $department->delete();
 
         return redirect()->route('departments.index')->with('success', 'Departamento excluído com sucesso!');
+    }
+
+    private function isSystemDepartment($id)
+    {
+        return in_array((int)$id, self::LOCKED_IDS);
     }
 
 }

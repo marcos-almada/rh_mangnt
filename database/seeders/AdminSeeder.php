@@ -13,6 +13,21 @@ class AdminSeeder extends Seeder
      */
     public function run(): void
     {
+
+        // admin department
+        DB::table('departments')->insert([
+            'name' => 'Administração',
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        // RH department
+        DB::table('departments')->insert([
+            'name' => 'Recursos Humanos',
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
         // admin
         DB::table('users')->insert([
             'department_id' => 1,   // Administração
@@ -39,12 +54,8 @@ class AdminSeeder extends Seeder
             'updated_at' => now(),
         ]);
 
-        // admin department
-        DB::table('departments')->insert([
-            'name' => 'Administração',
-            'created_at' => now(),
-            'updated_at' => now(),
-        ]);
+
+
 
     }
 }
