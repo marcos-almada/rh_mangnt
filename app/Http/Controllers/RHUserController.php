@@ -48,6 +48,11 @@ class RHUserController extends Controller
             'admission_date' => 'required|date', // qual o formato brasileiro? dd-mm-aaaa, e o eua? aaaa-mm-dd, e como coloca no laravel esses tipos de formato? coloca no formato d-m-Y
         ]);
 
+        // verificar se o departamento selecionado é o RH (id 2)
+        if ($request->select_department != 2) {
+            return redirect()->route('home');
+        }
+
         // criação do usuário RH
         $user = User::create([
                 'name' => $request->name,

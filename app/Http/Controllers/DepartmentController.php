@@ -52,7 +52,7 @@ class DepartmentController extends Controller
 
         // verificar se é o id do ADN, que nao es permitido editar
         // oque é intval? é uma função que converte uma string em um número inteiro
-        if($this->isSystemDepartment(intval($id))){
+        if($this->isSystemDepartment($id)){
             return redirect()->route('departments.index');
         }
 
@@ -66,7 +66,7 @@ class DepartmentController extends Controller
 
         $department = Department::findOrFail($id);
 
-        if($this->isSystemDepartment(intval($id))){
+        if($this->isSystemDepartment($id)){
             return redirect()->route('departments.index');
         }
 
@@ -85,7 +85,7 @@ class DepartmentController extends Controller
 
         $id = decrypt($id);
 
-        if($this->isSystemDepartment(intval($id))){
+        if($this->isSystemDepartment($id)){
             return redirect()->route('departments.index');
         }
 
@@ -100,7 +100,7 @@ class DepartmentController extends Controller
 
         $id = decrypt($id);
 
-        if($this->isSystemDepartment(intval($id))){
+        if($this->isSystemDepartment($id)){
             return redirect()->route('departments.index');
         }
 
