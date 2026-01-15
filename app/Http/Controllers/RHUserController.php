@@ -19,4 +19,11 @@ class RHUserController extends Controller
         return view('colaboradores.rh-users', compact('colaboradores'));
 
     }
+
+    public function create()
+    {
+        Gate::authorize('admin');
+
+        return view('colaboradores.create-rh-user');
+    }
 }
