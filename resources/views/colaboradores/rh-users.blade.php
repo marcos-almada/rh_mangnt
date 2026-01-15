@@ -64,7 +64,7 @@
         @endif
 
         @if (session('success'))
-            <div class="alert alert-success mt-3 w-50">
+            <div class="alert alert-success mt-3 w-50 mx-auto text-center">
                 {{ session('success') }}
             </div>
         @endif

@@ -132,4 +132,17 @@ class RHUserController extends Controller
         return View('colaboradores.delete-rh-user-confirm', compact('colaborador'));
     }
 
+    public function destroy($id)
+    {
+        Gate::authorize('admin');
+
+        $id = decrypt($id);
+
+        $colaborador = User::findOrFail($id);
+
+        $colaborador->delete();
+
+        return redirect()->route('rh-users.index')->with('success', 'Colaborador RH excluído com sucesso.');
+    }
+
 }
