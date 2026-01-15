@@ -15,7 +15,8 @@ class RHUserController extends Controller
     {
         Gate::authorize('admin');
 
-        $colaboradores = User::where('role', 'rh')->get();
+        // $colaboradores = User::where('role', 'rh')->get();
+        $colaboradores = User::with('detail')->where('role', 'rh')->get();
 
         return view('colaboradores.rh-users', compact('colaboradores'));
 
@@ -59,7 +60,7 @@ class RHUserController extends Controller
                 'email' => $request->email,
                 'role' => 'rh',
                 'department_id' => $request->select_department,
-                'permissions' => ["rh, colaborador"],
+                'permissions' => ["rh"],
             ]);
 
         $user->detail()->create([

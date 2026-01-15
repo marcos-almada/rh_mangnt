@@ -19,6 +19,7 @@
 
             <table class="table w-50" id="table">
                 <thead class="table-light">
+                    <th>ID</th>
                     <th>Departamento</th>
                     <th></th>
                 </thead>
@@ -26,6 +27,7 @@
                     @foreach ($departments as $department)
 
                         <tr>
+                            <td>{{ $department->id }}</td>
                             <td>{{ $department->name }}</td>
                             <td>
 
@@ -33,8 +35,8 @@
                                     @if (in_array($department->id, [1,2]))
                                         <i class="fa-solid fa-lock"></i>
                                     @else
-                                        <a href="{{ route('departments.edit', encrypt($department->id)) }}" class="btn btn-sm btn-outline-dark"><i class="fa-regular fa-pen-to-square me-2"></i>Editar</a>
-                                        <a href="{{ route('departments.delete', encrypt($department->id)) }}" class="btn btn-sm btn-outline-dark"><i class="fa-regular fa-trash-can me-2"></i>Excluir</a>
+                                        <a href="{{ route('departments.edit', encrypt($department->id)) }}" class="btn btn-sm btn-outline-dark ms-3"><i class="fa-regular fa-pen-to-square me-2"></i>Editar</a>
+                                        <a href="{{ route('departments.delete', encrypt($department->id)) }}" class="btn btn-sm btn-outline-dark ms-3"><i class="fa-regular fa-trash-can me-2"></i>Excluir</a>
                                     @endif
                                 </div>
 
