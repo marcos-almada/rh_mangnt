@@ -110,7 +110,7 @@
                             <div class="col">
                                 <div class="mb-3">
                                     <label for="admission_date" class="form-label">Data de Admissão</label>
-                                    <input type="text" class="form-control" id="admission_date" name="admission_date" placeholder="" value="{{ old('admission_date') }}">
+                                    <input type="date" class="form-control" id="admission_date" name="admission_date" placeholder="" value="{{ old('admission_date') }}">
                                     @error('admission_date')
                                         <div class="text-danger">{{ $message }}</div>
                                     @enderror

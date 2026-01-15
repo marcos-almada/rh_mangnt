@@ -10,6 +10,16 @@ class UserDetail extends Model
     //
     use HasFactory;
 
+    protected $fillable = [
+        'user_id',
+        'address',
+        'cep',
+        'city',
+        'phone',
+        'salary',
+        'admission_date',
+    ];
+
     public function user ()
     {
         // o detalhe pertence a 1 usuário
