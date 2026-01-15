@@ -12,6 +12,14 @@ class User extends Authenticable
     //
     use HasFactory;
     use Notifiable;
+    protected $fillable = [
+        'name',
+        'email',
+        'password',
+        'role',
+        'department_id',
+        'permissions',
+    ];
 
     public function detail ()
     {

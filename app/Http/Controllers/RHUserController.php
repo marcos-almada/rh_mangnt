@@ -30,4 +30,28 @@ class RHUserController extends Controller
 
         return view('colaboradores.create-rh-user', compact('departments'));
     }
+
+    public function store(Request $request)
+    {
+        Gate::authorize('admin');
+
+        // validação dos dados do formulário
+        $request->validate([
+            'name' => 'required|string|min:3|max:255',
+            'email' => 'required|string|email|max:255|unique:users',
+            'select_department' => 'nullable|exists:departments,id',
+        ]);
+
+        // criação do usuário RH
+        User::create([
+            'name' => $request->name,
+            'email' => $request->email,
+            'password' => bcrypt($request->password),
+            'role' => 'rh',
+            'department_id' => $request->select_department,
+            'permissions' => '["rh"]',
+        ]);
+
+        return redirect()->route('rh-users.index')->with('success', 'Colaborador RH criado com sucesso.');
+    }
 }
