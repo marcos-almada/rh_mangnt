@@ -46,7 +46,6 @@ class RHUserController extends Controller
         User::create([
             'name' => $request->name,
             'email' => $request->email,
-            'password' => bcrypt($request->password),
             'role' => 'rh',
             'department_id' => $request->select_department,
             'permissions' => ["rh, colaborador"],
@@ -82,6 +81,12 @@ class RHUserController extends Controller
             'name' => 'required|string|min:3|max:255',
             'email' => 'required|string|email|max:255|unique:users,email,' . $colaborador->id,
             'select_department' => 'nullable|exists:departments,id',
+            'address' => 'nullable|string|max:255',
+            'cep' => 'nullable|string|max:20',
+            'city' => 'nullable|string|max:100',
+            'phone' => 'nullable|string|max:20',
+            'salary' => 'nullable|numeric',
+            'admission_date' => 'nullable|date',
         ]);
 
         // atualização do usuário RH
