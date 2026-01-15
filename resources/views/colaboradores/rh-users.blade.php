@@ -31,12 +31,9 @@
                             <td>{{ $colaborador->name }}</td>
                             <td>{{ $colaborador->email }}</td>
 
-                            @php
-                                $permisions = json_decode($colaborador->permissions)
-                            @endphp
                             {{-- // resolver erro ao exibir permissoes vazias que so tem um valor no array --}}
 
-                            <td>{{implode($permisions, ', ') }}</td>
+                            <td>{{implode(',', $colaborador->permissions ?? []) }}</td>
 
                             <td>
 

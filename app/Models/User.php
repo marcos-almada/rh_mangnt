@@ -21,6 +21,11 @@ class User extends Authenticable
         'permissions',
     ];
 
+    protected $casts = [
+        'email_verified_at' => 'datetime',
+        'permissions' => 'array',
+    ];
+
     public function detail ()
     {
         // o usuário so pode ter 1 detalhe

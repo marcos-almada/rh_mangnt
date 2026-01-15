@@ -49,9 +49,60 @@ class RHUserController extends Controller
             'password' => bcrypt($request->password),
             'role' => 'rh',
             'department_id' => $request->select_department,
-            'permissions' => '["rh"]',
+            'permissions' => ["rh, colaborador"],
         ]);
 
         return redirect()->route('rh-users.index')->with('success', 'Colaborador RH criado com sucesso.');
     }
+
+    public function edit($id)
+    {
+        Gate::authorize('admin');
+
+        $id = decrypt($id);
+
+        $colaborador = User::findOrFail($id);
+
+        // busca departamentos para popular o select nform a view
+        $departments = Department::all();
+
+        return view('colaboradores.edit-rh-user', compact('colaborador', 'departments'));
+    }
+
+    public function update(Request $request, $id)
+    {
+        Gate::authorize('admin');
+
+        $id = decrypt($id);
+
+        $colaborador = User::findOrFail($id);
+
+        // validação dos dados do formulário
+        $request->validate([
+            'name' => 'required|string|min:3|max:255',
+            'email' => 'required|string|email|max:255|unique:users,email,' . $colaborador->id,
+            'select_department' => 'nullable|exists:departments,id',
+        ]);
+
+        // atualização do usuário RH
+        $colaborador->update([
+            'name' => $request->name,
+            'email' => $request->email,
+            'department_id' => $request->select_department,
+        ]);
+
+        return redirect()->route('rh-users.index')->with('success', 'Colaborador RH atualizado com sucesso.');
+    }
+
+    public function delete($id)
+    {
+        Gate::authorize('admin');
+
+        $id = decrypt($id);
+
+        $colaborador = User::findOrFail($id);
+
+        return View('colaboradores.delete-rh-user-confirm', compact('colaborador'));
+    }
+
 }

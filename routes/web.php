@@ -18,11 +18,15 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/departments/{id}/delete', [DepartmentController::class, 'delete'])->name('departments.delete');
 
-    // Rotas Deparatamentos - Resource Routes (index, create, store, edit, update, destroy)
+    // Rotas Deparatamentos - Resource Routes (index, create, store, edit, update, destroy) - ** Delete é separado por ser get **
     Route::resource('departments', DepartmentController::class);
+
+    Route::get('/departments/{id}/delete', [DepartmentController::class, 'delete'])->name('departments.delete');
 
     // Rotas Colaboradores RH - Resource Routes (index, create, store, edit, update, destroy)
     Route::resource('rh-users', RHUserController::class);
+
+    Route::get('/rh-users/{id}/delete', [RHUserController::class, 'delete'])->name('rh-users.delete');
 
 });
 
