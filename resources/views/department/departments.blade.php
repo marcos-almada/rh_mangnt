@@ -34,7 +34,7 @@
                                         <i class="fa-solid fa-lock"></i>
                                     @else
                                         <a href="{{ route('departments.edit', encrypt($department->id)) }}" class="btn btn-sm btn-outline-dark"><i class="fa-regular fa-pen-to-square me-2"></i>Editar</a>
-                                        <a href="#" class="btn btn-sm btn-outline-dark"><i class="fa-regular fa-trash-can me-2"></i>Excluir</a>
+                                        <a href="{{ route('departments.delete', encrypt($department->id)) }}" class="btn btn-sm btn-outline-dark"><i class="fa-regular fa-trash-can me-2"></i>Excluir</a>
                                     @endif
                                 </div>
 

@@ -6,6 +6,7 @@ use App\Models\Department;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\View\View;
 
 class DepartmentController extends Controller
 {
@@ -41,7 +42,7 @@ class DepartmentController extends Controller
         return redirect()->route('departments')->with('success', 'Departamento criado com sucesso!');
     }
 
-    public function editDepartment($id)
+    public function edit($id)
     {
         Gate::authorize('admin');
 
@@ -57,7 +58,7 @@ class DepartmentController extends Controller
         return view('department.edit-department', compact('department'));
     }
 
-    public function updateDepartment(Request $request, $id)
+    public function update(Request $request, $id)
     {
         Gate::authorize('admin');
 
@@ -74,6 +75,38 @@ class DepartmentController extends Controller
         $department->update($validated);
 
         return redirect()->route('departments')->with('success', 'Departamento atualizado com sucesso!');
+    }
+
+    public function delete($id)
+    {
+        Gate::authorize('admin');
+
+        $id = decrypt($id);
+
+        if(intval($id) === 1){
+            return redirect()->route('departments');
+        }
+
+        $department = Department::findOrFail($id);
+
+        return View('department.delete-department-confirm', compact('department'));
+    }
+
+    public function destroy($id)
+    {
+        Gate::authorize('admin');
+
+        $id = decrypt($id);
+
+        if(intval($id) === 1){
+            return redirect()->route('departments');
+        }
+
+        $department = Department::findOrFail($id);
+
+        $department->delete();
+
+        return redirect()->route('departments')->with('success', 'Departamento excluído com sucesso!');
     }
 
 }

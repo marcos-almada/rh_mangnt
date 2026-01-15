@@ -18,8 +18,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/departments', [DepartmentController::class, 'index'])->name('departments');
     Route::get('/departments/create', [DepartmentController::class, 'create'])->name('departments.create');
     Route::post('/departments/store', [DepartmentController::class, 'store'])->name('departments.store');
-    Route::get('/departments/edit-department/{id}', [DepartmentController::class, 'editDepartment'])->name('departments.edit');
-    Route::put('/departments/update-department/{id}', [DepartmentController::class, 'updateDepartment'])->name('departments.update');
+    Route::get('/departments/{id}/edit', [DepartmentController::class, 'edit'])->name('departments.edit');
+    Route::put('/departments/{id}/update', [DepartmentController::class, 'update'])->name('departments.update');
+    Route::get('/departments/{id}/delete', [DepartmentController::class, 'delete'])->name('departments.delete');
+    Route::delete('/departments/{id}', [DepartmentController::class, 'destroy'])->name('departments.destroy');
 });
 
 
