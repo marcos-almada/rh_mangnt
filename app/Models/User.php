@@ -19,6 +19,7 @@ class User extends Authenticable
         'name',
         'email',
         'password',
+        'email_verified_at',
         'confirmation_token',
         'role',
         'department_id',
