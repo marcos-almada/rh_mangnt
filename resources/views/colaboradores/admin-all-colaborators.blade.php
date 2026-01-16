@@ -62,8 +62,12 @@
                                         <a href="{{ route('colaboradores.show', $colaborador->id) }}" class="btn btn-sm btn-edit">
                                             <i class="fas fa-eye me-1"></i> Detalhes
                                         </a>
+                                        <a href="{{ route('colaboradores.delete', $colaborador->id) }}" class="btn btn-sm btn-delete">
+                                            <i class="fa-regular fa-trash-can me-1"></i> Excluir
+                                        </a>
 
-                                        {{-- form para deletar --}}
+                                        {{-- 2 opeção --}}
+                                        {{-- form para deletar
                                         <form action="{{ route('colaboradores.destroy', $colaborador->id) }}"
                                             method="POST"
                                             onsubmit="return confirm('Tem certeza que deseja excluir?');">
@@ -72,13 +76,18 @@
                                             <button type="submit" class="btn btn-sm btn-delete">
                                                 <i class="fa-regular fa-trash-can me-1"></i> Excluir
                                             </button>
-                                        </form>
+                                        </form> --}}
                                     </div>
                                 </td>
                             </tr>
                         @endforeach
                     </tbody>
                 </table>
+            </div>
+        @endif
+        @if (session('success'))
+            <div class="alert alert-success mt-3 w-50 mx-auto text-center">
+                {{ session('success') }}
             </div>
         @endif
 

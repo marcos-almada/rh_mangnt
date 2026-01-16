@@ -111,12 +111,12 @@ body {
     align-items: center;
     gap: 8px; /* Espaço entre ícone e texto */
     /* remover o sublinhado padrão dos links */
-    text-decoration: none;
 }
 
 .btn-app a {
     color: inherit; /* Herda a cor do botão */
     text-decoration: none; /* Remove sublinhado */
+}
 
 /* Botão de Ação Principal (Salvar, Criar, Confirmar) */
 .btn-save, .btn-primary-app {
@@ -144,7 +144,7 @@ body {
     color: #000;
 }
 .btn-edit:hover {
-    background-color: #ffca2c;
+    background-color: #fad567;
 }
 
 /* Botão Neutro (Voltar, Cancelar simples) */

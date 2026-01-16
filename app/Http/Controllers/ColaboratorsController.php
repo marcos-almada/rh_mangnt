@@ -39,4 +39,36 @@ class ColaboratorsController extends Controller
         return view('colaboradores.show-details', compact('colaboradores'));
 
     }
+
+    public function delete($id)
+    {
+        // verificar se o usuario tem permisao de adm
+        Gate::authorize('admin');
+
+        // verificar se  o ID é de algum colaborador autenticado - nao pode deletar ele mesmo
+        if (Auth::user()->id == $id) {
+            return redirect()->route('home');
+        }
+
+        $colaborador = User::findOrFail($id);
+        return view('colaboradores.delete-colaborator-confirm', compact('colaborador'));
+    }
+
+    public function destroy($id)
+    {
+        // verificar se o usuario tem permisao de adm
+        Gate::authorize('admin');
+
+        $id = decrypt($id);
+
+        // verificar se  o ID é de algum colaborador autenticado - nao pode deletar ele mesmo
+        if (Auth::user()->id == $id) {
+            return redirect()->route('home');
+        }
+
+        $colaborador = User::findOrFail($id);
+        $colaborador->delete();
+
+        return redirect()->route('colaboradores.index')->with('success', 'Colaborador deletado com sucesso.');
+    }
 }

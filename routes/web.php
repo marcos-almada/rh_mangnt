@@ -36,6 +36,8 @@ Route::middleware('auth')->group(function () {
     Route::resource('colaboradores', ColaboratorsController::class)
     ->only(['index', 'show', 'destroy']);
 
+    Route::get('/colaboradores/{id}/delete', [ColaboratorsController::class, 'delete'])->name('colaboradores.delete');
+
 
 
 });
@@ -44,11 +46,8 @@ Route::middleware('auth')->group(function () {
 // Rotas Públicas - Guest
 Route::middleware('guest')->group(function () {
 
-    // Rota para confirmar conta via token - email
-// 1. GET: Valida o token e mostra o formulário (A que você já fez)
 Route::get('/confirm-account/{token}', [ConfirmAccountController::class, 'show'])->name('confirm-account.show');
 
-// 2. POST: Recebe a senha do formulário e salva no banco
 Route::post('/confirm-account/{token}', [ConfirmAccountController::class, 'store'])->name('confirm-account.store');
 });
 
