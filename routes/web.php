@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ConfirmAccountCrontroller;
 use App\Http\Controllers\DepartmentController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RHUserController;
@@ -28,6 +29,10 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/rh-users/{id}/delete', [RHUserController::class, 'delete'])->name('rh-users.delete');
 
+
+
 });
 
+// Rota para confirmar conta - Email
+Route::get('/confirm-account/{token}', [ConfirmAccountCrontroller::class, 'confirmAccount'])->name('confirm-account');
 

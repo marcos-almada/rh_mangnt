@@ -2,11 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\ConfirmAccountEmail;
 use App\Models\Department;
 use App\Models\User;
+use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Mail;
 
 class RHUserController extends Controller
 {
@@ -54,10 +57,14 @@ class RHUserController extends Controller
             return redirect()->route('home');
         }
 
+        // criação do token de confirmação
+        $token = Str::random(60);
+
         // criação do usuário RH
         $user = User::create([
                 'name' => $request->name,
                 'email' => $request->email,
+                'confirmation_token' => $token,
                 'role' => 'rh',
                 'department_id' => $request->select_department,
                 'permissions' => ["rh"],
@@ -72,6 +79,8 @@ class RHUserController extends Controller
             'admission_date' => $request->admission_date,
         ]);
 
+        // enviar email de confirmação de conta
+        Mail::to($user->email)->send(new ConfirmAccountEmail(route('confirm-account', $token)));
 
         return redirect()->route('rh-users.index')->with('success', 'Colaborador RH criado com sucesso.');
     }
