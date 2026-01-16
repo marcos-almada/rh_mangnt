@@ -17,50 +17,58 @@
                 <a href="{{ route('rh-users.create') }}" class="btn btn-app btn-primary-app">Adicionar novo colaborador</a>
             </div>
 
-            <table class="table" id="table">
-                <thead class="table-light">
-                    <th>ID</th>
-                    <th>Nome</th>
-                    <th>Email</th>
-                    <th>Salario</th>
-                    <th>Função</th>
-                    <th>Permissões</th>
-                    <th>Data de Admissão</th>
-                    <th>Cidade</th>
-                    <th></th>
-                </thead>
-                <tbody>
-                    @foreach ($colaboradores as $colaborador)
+            <div class="table-responsive">
+                <table class="table table-hover text-nowrap align-middle" id="table">
+                    <thead class="table-light">
+                        <th>ID</th>
+                        <th>Nome</th>
+                        <th>Email</th>
+                        <th class="text-center">Ativo</th>
+                        <th>Departamento</th>
+                        <th>Função</th>
+                        <th>Data de Admissão</th>
+                        <th>Salário</th>
+                        <th class="text-end">Ações</th>
+                    </thead>
+                    <tbody>
+                        @foreach ($colaboradores as $colaborador)
 
-                        <tr>
-                            <td>{{ $colaborador->id }}</td>
-                            <td>{{ $colaborador->name }}</td>
-                            <td>{{ $colaborador->email }}</td>
-                            <td>R$ {{ $colaborador->detail->salary ?? 'N/A' }}</td>
-                            <td>{{ $colaborador->role }}</td>
+                            <tr>
+                                <td>{{ $colaborador->id }}</td>
+                                <td>{{ $colaborador->name }}</td>
+                                <td>{{ $colaborador->email }}</td>
+                                <td class="text-center">
+                                    @empty($colaborador->email_verified_at)
+                                        <span class="badge bg-danger">Não</span>
+                                    @else
+                                        <span class="badge bg-success">Sim</span>
+                                    @endempty
+                                </td>
+                                <td>{{ $colaborador->department->name ?? 'N/A' }}</td>
+                                <td>{{ ucfirst($colaborador->role ?? 'N/A') }}</td>
+                                <td>
+                                    {{ $colaborador->detail && $colaborador->detail->admission_date
+                                        ? \Carbon\Carbon::parse($colaborador->detail->admission_date)->format('d/m/Y')
+                                        : 'N/A' }}
+                                </td>
+                                <td>
+                                    R$ {{ number_format($colaborador->detail->salary ?? 0, 2, ',', '.') }}
+                                </td>
 
+                                {{-- AÇÕES --}}
+                                <td class="text-end">
 
-                            {{-- // resolver erro ao exibir permissoes vazias que so tem um valor no array --}}
+                                    <div class="d-flex gap-2 justify-content-end">
+                                        <a href="{{ route('rh-users.edit', encrypt($colaborador->id)) }}" class="btn btn-sm btn-edit"><i class="fa-regular fa-pen-to-square me-2"></i>Editar</a>
+                                        <a href="{{ route('rh-users.delete', encrypt($colaborador->id)) }}" class="btn btn-sm btn-delete"><i class="fa-regular fa-trash-can me-2"></i>Excluir</a>
+                                    </div>
 
-                            <td>{{implode(',', $colaborador->permissions ?? []) }}</td>
-                            <td>{{ $colaborador->detail->admission_date ?? 'N/A' }}</td>
-                            <td>{{ $colaborador->detail->city ?? 'N/A' }}</td>
-
-                            <td>
-
-                                <div class="d-flex gap-3 justify-content-end">
-                                    <a href="{{ route('rh-users.edit', encrypt($colaborador->id)) }}" class="btn btn-sm btn-edit ms-3"><i class="fa-regular fa-pen-to-square me-2"></i>Editar</a>
-                                    <a href="{{ route('rh-users.delete', encrypt($colaborador->id)) }}" class="btn btn-sm btn-delete ms-3"><i class="fa-regular fa-trash-can me-2"></i>Excluir</a>
-                                </div>
-
-                                <div class="d-flex gap-3 justify-content-end">
-
-                                </div>
-                            </td>
-                        </tr>
-                    @endforeach
-                </tbody>
-            </table>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
         @endif
 
         @if (session('success'))

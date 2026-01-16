@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ColaboratorsController;
 use App\Http\Controllers\ConfirmAccountController;
 use App\Http\Controllers\DepartmentController;
 use App\Http\Controllers\ProfileController;
@@ -30,6 +31,10 @@ Route::middleware('auth')->group(function () {
     Route::resource('rh-users', RHUserController::class);
 
     Route::get('/rh-users/{id}/delete', [RHUserController::class, 'delete'])->name('rh-users.delete');
+
+    // admin colaboradores listagem
+    Route::resource('colaboradores', ColaboratorsController::class)
+    ->only(['index', 'show', 'destroy']);
 
 
 

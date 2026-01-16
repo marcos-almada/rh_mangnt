@@ -3,7 +3,7 @@
     <a href="{{ route('home') }}"><i class="fas fa-home me-3"></i>Home</a>
 
     @can('admin')
-        <a href="#" class=""><i class="fas fa-users me-3"></i>Colaboradores</a>
+        <a href="{{ route('colaboradores.index') }}" class=""><i class="fas fa-users me-3"></i>Colaboradores</a>
         <a href="{{ route('rh-users.index') }}" class=""><i class="fas fa-user-gear me-3"></i>RH Colaboradores</a>
         <a href="{{ route('departments.index') }}" class=""><i class="fas fa-industry me-3"></i>Departamentos</a>
     @endcan
