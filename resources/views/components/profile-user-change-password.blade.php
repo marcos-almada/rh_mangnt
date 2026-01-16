@@ -37,7 +37,7 @@
             </div>
 
             <div class="text-center">
-                <button type="submit" class="btn btn-primary">Alterar senha</button>
+                <button type="submit" class="btn btn-primary-app">Alterar senha</button>
             </div>
 
         </form>

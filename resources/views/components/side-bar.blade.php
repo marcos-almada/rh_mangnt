@@ -1,4 +1,4 @@
-<div class="d-flex flex-column sidebar bg-color-3 vh-100 bg-color-sidebar">
+<div class="d-flex flex-column sidebar bg-color-3 bg-color-sidebar sidebar">
 
     <a href="{{ route('home') }}"><i class="fas fa-home me-3"></i>Home</a>
 
@@ -18,7 +18,7 @@
     <div class="text-center mt-3">
         <form action="{{ route('logout') }}" method="POST">
             @csrf
-            <button type="submit" class="btn btn-sm btn-outline-danger">
+            <button type="submit" class="btn btn-sm btn-outline-danger btn-danger-app">
                 <i class="fas fa-sign-out-alt me-2"></i>Sair
             </button>
         </form>

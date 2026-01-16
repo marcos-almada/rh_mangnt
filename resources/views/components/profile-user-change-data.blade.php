@@ -22,7 +22,7 @@
             </div>
 
             <div class="text-center">
-                <button type="submit" class="btn btn-primary">Atualizar dados do usuário</button>
+                <button type="submit" class="btn btn-primary-app">Atualizar dados do usuário</button>
             </div>
 
         </form>

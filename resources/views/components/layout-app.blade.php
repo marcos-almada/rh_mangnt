@@ -20,12 +20,14 @@
 
     <x-user-bar />
 
-    <div class="d-flex pt-2">
+    <div class="d-flex">
 
         {{-- incluir a side-bar component --}}
         <x-side-bar />
 
-        {{ $slot }}
+        <div class="main-content w-100 p-4">
+            {{ $slot }}
+        </div>
 
     </div>
 

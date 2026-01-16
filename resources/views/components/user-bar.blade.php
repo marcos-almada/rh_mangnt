@@ -1,4 +1,4 @@
-<div class="d-flex justify-content-between bg-color-user-bar text-white py-2 px-3">
+<div class="d-flex justify-content-between bg-color-user-bar text-white py-2 px-3 user-bar-container">
 
     <!-- logo -->
     <div class="d-flex align-items-center">
@@ -12,8 +12,9 @@
 
     <!-- user -->
     <div class="d-flex align-items-center">
-        <i class="fas fa-user-circle me-3"></i>
-        <a href="#" class="text-primary me-3">
+        {{-- <i class="fas fa-user-circle me-3"></i> --}}
+        <i class="fa-solid fa-user m-3" style="color: #1e3a8a;"></i>
+        <a href="#" class="name-color-1 me-3">
             {{ auth()->user()->name }}
         </a>
 

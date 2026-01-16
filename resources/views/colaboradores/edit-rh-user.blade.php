@@ -104,8 +104,8 @@
                 </div>
 
                 <div class="mt-3">
-                    <a href="{{ route('rh-users.index') }}" class="btn btn-outline-danger me-3">Cancelar</a>
-                    <button type="submit" class="btn btn-primary">Atualizar colaborador</button>
+                    <a href="{{ route('rh-users.index') }}" class="btn btn-outline-danger btn-secondary-app me-3">Cancelar</a>
+                    <button type="submit" class="btn btn-primary-app">Atualizar colaborador</button>
                 </div>
 
             </div>

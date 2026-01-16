@@ -1,53 +1,148 @@
+/* =========================================
+  CONFIGURAÇÕES GLOBAIS
+   ========================================= */
+:root {
+    /* DEFINIÇÃO DAS CORES DA SUA MARCA AQUI */
+    --primary-color: #01075e;      /* Azul Escuro (Marca) */
+    --primary-hover: #020b85;      /* Azul um pouco mais claro */
+    --accent-color: #dcb326;       /* Exemplo: Um dourado/amarelo para detalhes (opcional) */
+    --bg-body: #f4f6f9;            /* Fundo da página (Cinza azulado suave) */
+    --text-dark: #343a40;          /* Texto padrão */
+}
+
+body, html {
+    height: 100%;
+    overflow: hidden; /* Remove rolagem da janela principal */
+}
+
 body {
-    background-color: #eee;
+    background-color: var(--bg-body);
+    font-family: 'Nunito', sans-serif;
+    color: var(--text-dark);
 }
 
-.bg-color-1 {
-    background-color: #000000;
+/* =========================================
+  ESTRUTURA DO LAYOUT (GRID)
+   ========================================= */
+
+/* Topo */
+.user-bar-container {
+    height: 70px;
+    background-color: #ffffff; /* Topo Branco limpo */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.08); /* Sombra suave */
+    position: relative;
+    z-index: 20; /* Fica acima da sidebar */
 }
 
-.bg-color-2 {
-    background-color: #dad5d5c7;
-    /* colocar uma sobra na borda bottom */
-    box-shadow: 0px 6px 4px rgba(0, 0, 0, 0.1);
+/* Menu Lateral */
+.sidebar {
+    width: 250px;
+    height: calc(100vh - 70px);
+    position: fixed;
+    top: 70px;
+    left: 0;
+    z-index: 10;
+    padding: 20px;
+    overflow-y: auto;
+
+    /* OPÇÃO 1*/
+    background-color: var(--primary-color);
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+
+    /* OPÇÃO 2*/
+    /* background-color: #e9ecef; border-right: 1px solid #dee2e6; */
 }
 
-.bg-color-sidebar {
-    background-color: #dad5d5c7;
-    /* colocar uma sobra na borda bottom */
-    box-shadow: 6px 6px 3px rgba(0, 0, 0, 0.1);
+/* Área de Conteúdo */
+.main-content {
+    margin-left: 250px;
+    height: calc(100vh - 70px);
+    overflow-y: auto;
+    padding: 2rem;
 }
 
-.btn-color-1 {
-    background-color: #01075e;
+/* Cor do Texto (Nome do App) */
+.name-color-1 {
+    color: #01075e;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+/* =========================================
+ ESTILIZAÇÃO DO MENU (SIDEBAR)
+   ========================================= */
+
+/* Links do menu no fundo escuro */
+.sidebar a {
+    display: block;
+    color: rgba(255, 255, 255, 0.8); /* Branco levemente transparente */
+    text-decoration: none;
+    padding: 12px 15px;
+    margin-bottom: 8px;
+    border-radius: 6px;
+    transition: all 0.2s;
+    font-size: 0.95rem;
+}
+
+/* Quando passa o mouse ou está ativo */
+.sidebar a:hover, .sidebar a.active {
+    background-color: rgba(255, 255, 255, 0.1); /* Fundo vidro */
+    color: #ffffff;
+    transform: translateX(3px);
+}
+
+/* Divisórias no menu escuro */
+.sidebar hr {
+    border-color: rgba(255, 255, 255, 0.616);
+}
+
+/* =========================================
+   4. PADRONIZAÇÃO DE BOTÕES
+   ========================================= */
+
+/* Classe base para todos os botões do sistema */
+.btn-app {
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px; /* Espaço entre ícone e texto */
+}
+
+/* Botão de Ação Principal (Salvar, Criar, Confirmar) */
+.btn-save, .btn-primary-app {
+    background-color: var(--primary-color);
+    color: #fff;
+}
+.btn-save:hover {
+    background-color: var(--primary-hover);
     color: #fff;
 }
 
-
-.name-color-1 {
-    color: #01075e;
+/* Botão de Perigo (Excluir, Sair, Cancelar crítico) */
+.btn-delete, .btn-danger-app {
+    background-color: #dc3545; /* Vermelho padrão, mas centralizado aqui */
+    color: #fff;
+}
+.btn-delete:hover {
+    background-color: #bb2d3b;
+    color: #fff;
 }
 
-
-
-.header-border-bottom-arredonded {
-    /* border-bottom: 5px solid #000; */
-    border-radius: 0px 0px 15px 15px;
-}
-
-.sidebar {
-    padding: 20px;
-    min-width: 250px !important;
-
-}
-
-.sidebar a {
+/* Botão de Edição/Atenção */
+.btn-edit, .btn-warning-app {
+    background-color: #ffc107;
     color: #000;
-    text-decoration: none;
-    padding: 5px 10px;
+}
+.btn-edit:hover {
+    background-color: #ffca2c;
 }
 
-.sidebar a:hover {
-    background-color: #333;
+/* Botão Neutro (Voltar, Cancelar simples) */
+.btn-secondary-app {
+    background-color: #6c757d;
     color: #fff;
 }

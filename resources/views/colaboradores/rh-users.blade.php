@@ -9,12 +9,12 @@
         @if ($colaboradores->count() == 0)
             <div class="text-center my-5">
                 <p>Nenhum colaborador encontrado.</p>
-                <a href="{{ route('rh-users.create') }}" class="btn btn-color-1">Adicionar novo colaborador</a>
+                <a href="{{ route('rh-users.create') }}" class="btn btn-app btn-primary-app">Adicionar novo colaborador</a>
             </div>
         @else
 
             <div class="mb-3">
-                <a href="{{ route('rh-users.create') }}" class="btn btn-color-1 ">Adicionar novo colaborador</a>
+                <a href="{{ route('rh-users.create') }}" class="btn btn-app btn-primary-app">Adicionar novo colaborador</a>
             </div>
 
             <table class="table" id="table">
@@ -49,8 +49,8 @@
                             <td>
 
                                 <div class="d-flex gap-3 justify-content-end">
-                                    <a href="{{ route('rh-users.edit', encrypt($colaborador->id)) }}" class="btn btn-sm btn-outline-dark ms-3"><i class="fa-regular fa-pen-to-square me-2"></i>Editar</a>
-                                    <a href="{{ route('rh-users.delete', encrypt($colaborador->id)) }}" class="btn btn-sm btn-outline-dark ms-3"><i class="fa-regular fa-trash-can me-2"></i>Excluir</a>
+                                    <a href="{{ route('rh-users.edit', encrypt($colaborador->id)) }}" class="btn btn-sm btn-edit ms-3"><i class="fa-regular fa-pen-to-square me-2"></i>Editar</a>
+                                    <a href="{{ route('rh-users.delete', encrypt($colaborador->id)) }}" class="btn btn-sm btn-delete ms-3"><i class="fa-regular fa-trash-can me-2"></i>Excluir</a>
                                 </div>
 
                                 <div class="d-flex gap-3 justify-content-end">
