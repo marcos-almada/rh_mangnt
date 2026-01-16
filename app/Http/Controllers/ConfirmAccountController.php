@@ -49,6 +49,6 @@ class ConfirmAccountController extends Controller
 
 
 
-        return redirect()->route('login')->with('status', 'Conta confirmada com sucesso!');
+        return view('auth.welcome', compact('user'));
     }
 }
