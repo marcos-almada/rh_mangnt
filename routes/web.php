@@ -31,12 +31,14 @@ Route::middleware('auth')->group(function () {
     Route::resource('rh-users', RHUserController::class);
 
     Route::get('/rh-users/{id}/delete', [RHUserController::class, 'delete'])->name('rh-users.delete');
+    Route::get('rh-users/{id}/restore', [RHUserController::class, 'restore'])->name('rh-users.restore');
 
     // admin colaboradores listagem
     Route::resource('colaboradores', ColaboratorsController::class)
     ->only(['index', 'show', 'destroy']);
 
     Route::get('/colaboradores/{id}/delete', [ColaboratorsController::class, 'delete'])->name('colaboradores.delete');
+    Route::get('/colaboradores/{id}/restore', [ColaboratorsController::class, 'restore'])->name('colaboradores.restore');
 
 
 

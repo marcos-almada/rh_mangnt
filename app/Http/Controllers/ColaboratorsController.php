@@ -15,7 +15,8 @@ class ColaboratorsController extends Controller
         // verificar se o usuario tem permisao de adm
         Gate::authorize('admin');
 
-        $colaboradores = User::with('detail','department')
+        $colaboradores = User::withTrashed()
+            ->with('detail','department')
             ->where('role', '<>', 'admin')
             ->get();
 
@@ -26,6 +27,8 @@ class ColaboratorsController extends Controller
     {
         // verificar se o usuario tem permisao de adm
         Gate::authorize('admin');
+
+        $id = decrypt($id);
 
         // verificar se  o ID é de algum colaborador autenticado - nao pode ver detalhes dele mesmo
         if (Auth::user()->id == $id) {
@@ -44,6 +47,8 @@ class ColaboratorsController extends Controller
     {
         // verificar se o usuario tem permisao de adm
         Gate::authorize('admin');
+
+        $id = decrypt($id);
 
         // verificar se  o ID é de algum colaborador autenticado - nao pode deletar ele mesmo
         if (Auth::user()->id == $id) {
@@ -70,5 +75,18 @@ class ColaboratorsController extends Controller
         $colaborador->delete();
 
         return redirect()->route('colaboradores.index')->with('success', 'Colaborador deletado com sucesso.');
+    }
+
+    public function restore($id)
+    {
+        // verificar se o usuario tem permisao de adm
+        Gate::authorize('admin');
+
+        $id = decrypt($id);
+
+        $colaborador = User::withTrashed()->findOrFail($id);
+        $colaborador->restore();
+
+        return redirect()->route('colaboradores.index')->with('success', 'Colaborador restaurado com sucesso.');
     }
 }

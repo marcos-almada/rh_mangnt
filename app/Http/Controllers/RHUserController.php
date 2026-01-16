@@ -19,10 +19,12 @@ class RHUserController extends Controller
         Gate::authorize('admin');
 
         // $colaboradores = User::where('role', 'rh')->get();
-        $colaboradores = User::with('detail')->where('role', 'rh')->get();
+        $colaboradores = User::withTrashed()
+            ->with('detail')
+            ->where('role', 'rh')
+            ->get();
 
         return view('colaboradores.rh-users', compact('colaboradores'));
-
     }
 
     public function create()
@@ -62,13 +64,13 @@ class RHUserController extends Controller
 
         // criação do usuário RH
         $user = User::create([
-                'name' => $request->name,
-                'email' => $request->email,
-                'confirmation_token' => $token,
-                'role' => 'rh',
-                'department_id' => $request->select_department,
-                'permissions' => ["rh"],
-            ]);
+            'name' => $request->name,
+            'email' => $request->email,
+            'confirmation_token' => $token,
+            'role' => 'rh',
+            'department_id' => $request->select_department,
+            'permissions' => ["rh"],
+        ]);
 
         $user->detail()->create([
             'address' => $request->address,
@@ -154,4 +156,16 @@ class RHUserController extends Controller
         return redirect()->route('rh-users.index')->with('success', 'Colaborador RH excluído com sucesso.');
     }
 
+    public function restore($id)
+    {
+        Gate::authorize('admin');
+
+        $id = decrypt($id);
+
+        $colaborador = User::withTrashed()->findOrFail($id);
+
+        $colaborador->restore();
+
+        return redirect()->route('rh-users.index')->with('success', 'Colaborador RH restaurado com sucesso.');
+    }
 }
