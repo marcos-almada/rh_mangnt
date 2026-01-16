@@ -59,7 +59,7 @@
                                 <td class="text-end">
                                     <div class="d-flex gap-2 justify-content-end">
 
-                                        <a href="#" class="btn btn-sm btn-edit">
+                                        <a href="{{ route('colaboradores.show', $colaborador->id) }}" class="btn btn-sm btn-edit">
                                             <i class="fas fa-eye me-1"></i> Detalhes
                                         </a>
 
