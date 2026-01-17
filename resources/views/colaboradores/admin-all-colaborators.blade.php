@@ -69,10 +69,20 @@
                                                 <i class="fa-regular fa-trash-can me-1"></i> Excluir
                                             </a>
                                         @else
+                                            <form action="{{ route('colaboradores.restore', $colaborador->id) }}" method="POST">
+                                                @csrf
+                                                @method('PATCH')
+
+                                                <button type="submit" class="btn btn-sm btn-secondary-app" title="Restaurar">
+                                                    <i class="fas fa-trash-restore"></i> Restaurar
+                                                </button>
+                                            </form>
+{{--
+                                            <form
                                             <a href="{{ route('colaboradores.restore', $colaborador->id) }}"
                                                 class="btn btn-sm btn-secondary-app">
                                                 <i class="fa-solid fa-trash-can-arrow-up me-1"></i> Restaurar
-                                            </a>
+                                            </a> --}}
                                         @endempty
 
                                         {{-- 2 opeção --}}

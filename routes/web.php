@@ -4,68 +4,66 @@ use App\Http\Controllers\ColaboratorsController;
 use App\Http\Controllers\ConfirmAccountController;
 use App\Http\Controllers\DepartmentController;
 use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\RhManagement;
 use App\Http\Controllers\RHUserController;
 use App\Http\Controllers\RhManagementController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
+// --- ROTAS PÚBLICAS (GUEST) ---
+Route::middleware('guest')->group(function () {
+    Route::get('/confirm-account/{token}', [ConfirmAccountController::class, 'show'])->name('confirm-account.show');
+    Route::post('/confirm-account/{token}', [ConfirmAccountController::class, 'store'])->name('confirm-account.store');
+});
 
-// Authentication Routes
+// --- ROTAS AUTENTICADAS ---
 Route::middleware('auth')->group(function () {
-    Route::redirect('/', '/home');
-    Route::get('/home', function () {
 
-        //verificar se o usuário é rh ou admin ou colaborador normal para redirecionar para a home correta
-        if (Auth::user()->role === 'admin') {
-            die('vai para a home do admin');
-        } elseif (Auth::user()->role === 'rh') {
-            return redirect()->route('rh-users.management.home');
+    // Redirecionamento Inicial
+    Route::redirect('/', '/home');
+
+    Route::get('/home', function () {
+        $role = Auth::user()->role;
+
+        if ($role === 'admin') {
+
+            dd('Painel do Admin');
+        } elseif ($role === 'rh') {
+
+            return redirect()->route('funcionarios.index'); // Redirecionei para a lista de funcionários (exemplo)
         } else {
-            die('vai para a home do colaborador normal');
+            dd('Painel do Colaborador (Minha conta, holerites, etc)');
         }
     })->name('home');
 
 
-    // User Profile (Essas não são padrão CRUD)
+    // 2. Perfil do Usuário
     Route::get('/profile', [ProfileController::class, 'index'])->name('user.profile');
     Route::post('/profile/update-password', [ProfileController::class, 'updatePassword'])->name('user.profile.update-password');
     Route::post('/profile/update-data', [ProfileController::class, 'updateUserData'])->name('user.profile.update-user-data');
 
 
+    // 3. Departamentos
     Route::get('/departments/{id}/delete', [DepartmentController::class, 'delete'])->name('departments.delete');
-
-    // Rotas Deparatamentos - Resource Routes (index, create, store, edit, update, destroy) - ** Delete é separado por ser get **
     Route::resource('departments', DepartmentController::class);
 
-    Route::get('/departments/{id}/delete', [DepartmentController::class, 'delete'])->name('departments.delete');
 
-    // Rotas Colaboradores RH - Resource Routes (index, create, store, edit, update, destroy)
+    // 4. Usuários do RH (Gestores de RH)
+    Route::get('/rh-users/{id}/delete', [RHUserController::class, 'delete'])->name('rh-users.delete');
     Route::resource('rh-users', RHUserController::class);
 
-    Route::get('/rh-users/{id}/delete', [RHUserController::class, 'delete'])->name('rh-users.delete');
-    Route::get('rh-users/management/home', [RhManagementController::class, 'home'])->name('rh-users.management.home');
+
+    // 5. Funcionários (Gestão feita pelo RH)
+    Route::get('/funcionarios/{id}/delete', [RhManagementController::class, 'delete'])->name('funcionarios.delete');
+    Route::resource('funcionarios', RhManagementController::class);
 
 
-    // admin colaboradores listagem
-    Route::resource('colaboradores', ColaboratorsController::class)
-    ->only(['index', 'show', 'destroy']);
-
+    // 6. Colaboradores (Visão do Admin)
     Route::get('/colaboradores/{id}/delete', [ColaboratorsController::class, 'delete'])->name('colaboradores.delete');
-    Route::get('/colaboradores/{id}/restore', [ColaboratorsController::class, 'restore'])->name('colaboradores.restore');
+    Route::patch('/colaboradores/{id}/restore', [ColaboratorsController::class, 'restore'])->name('colaboradores.restore');
 
-
+    Route::resource('colaboradores', ColaboratorsController::class)
+        ->only(['index', 'show', 'destroy']);
 
 });
-
-
-// Rotas Públicas - Guest
-Route::middleware('guest')->group(function () {
-
-Route::get('/confirm-account/{token}', [ConfirmAccountController::class, 'show'])->name('confirm-account.show');
-
-Route::post('/confirm-account/{token}', [ConfirmAccountController::class, 'store'])->name('confirm-account.store');
-});
-
 
 
