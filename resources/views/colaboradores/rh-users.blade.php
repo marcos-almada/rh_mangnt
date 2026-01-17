@@ -59,9 +59,9 @@
                                 <td class="text-end">
 
                                     <div class="d-flex gap-2 justify-content-end">
-                                        <a href="{{ route('rh-users.edit', encrypt($colaborador->id)) }}" class="btn btn-sm btn-edit"><i class="fa-regular fa-pen-to-square me-2"></i>Editar</a>
 
                                         @empty($colaborador->deleted_at)
+                                            <a href="{{ route('rh-users.edit', encrypt($colaborador->id)) }}" class="btn btn-sm btn-edit"><i class="fa-regular fa-pen-to-square me-2"></i>Editar</a>
                                             <a href="{{ route('rh-users.delete', encrypt($colaborador->id)) }}" class="btn btn-sm btn-delete"><i class="fa-regular fa-trash-can me-2"></i>Excluir</a>
                                         @else
                                             <a href="{{ route('rh-users.restore', encrypt($colaborador->id)) }}" class="btn btn-sm btn-secondary-app"><i class="fa-solid fa-trash-can-arrow-up me-2"></i>Restaurar</a>

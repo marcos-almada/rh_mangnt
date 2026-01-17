@@ -39,6 +39,11 @@ class ColaboratorsController extends Controller
             ->where('id', $id)
             ->first();
 
+        // verificar se o colaborador existe
+        if (!$colaboradores) {
+            return abort(404, 'Colaborador não encontrado.');
+        }
+
         return view('colaboradores.show-details', compact('colaboradores'));
 
     }

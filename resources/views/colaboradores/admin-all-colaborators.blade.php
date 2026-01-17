@@ -59,16 +59,18 @@
                                 <td class="text-end">
                                     <div class="d-flex gap-2 justify-content-end">
 
-                                        <a href="{{ route('colaboradores.show', encrypt($colaborador->id)) }}" class="btn btn-sm btn-edit">
-                                            <i class="fas fa-eye me-1"></i> Detalhes
-                                        </a>
-
                                         @empty($colaborador->deleted_at)
-                                            <a href="{{ route('colaboradores.delete', encrypt($colaborador->id)) }}" class="btn btn-sm btn-delete">
+                                            <a href="{{ route('colaboradores.show', encrypt($colaborador->id)) }}"
+                                                class="btn btn-sm btn-edit">
+                                                <i class="fas fa-eye me-1"></i> Detalhes
+                                            </a>
+                                            <a href="{{ route('colaboradores.delete', encrypt($colaborador->id)) }}"
+                                                class="btn btn-sm btn-delete">
                                                 <i class="fa-regular fa-trash-can me-1"></i> Excluir
                                             </a>
                                         @else
-                                            <a href="{{ route('colaboradores.restore', encrypt($colaborador->id)) }}" class="btn btn-sm btn-secondary-app">
+                                            <a href="{{ route('colaboradores.restore', $colaborador->id) }}"
+                                                class="btn btn-sm btn-secondary-app">
                                                 <i class="fa-solid fa-trash-can-arrow-up me-1"></i> Restaurar
                                             </a>
                                         @endempty

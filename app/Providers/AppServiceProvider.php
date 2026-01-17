@@ -34,5 +34,12 @@ class AppServiceProvider extends ServiceProvider
                 ? Response::allow()
                 : Response::deny('Você não tem permissão para acessar esta página.');
         });
+
+        //Definir uma gate para verificar se o usuário é rh
+        Gate::define('rh', function ($user) {
+            return $user->role === 'rh'
+                ? Response::allow()
+                : Response::deny('Você não tem permissão para acessar esta página.');
+        });
     }
 }
