@@ -44,7 +44,7 @@
             </div>
         </div>
 
-        <a href="{{ route('colaboradores.index') }}" class="btn-app btn-secondary-app"><i class="fas fa-arrow-left me-2"></i>Voltar</a>
+        <a onclick="window.history.back()" class="btn btn-app btn-secondary-app"><i class="fas fa-arrow-left me-2"></i>Voltar</a>
 
     </div>
 
