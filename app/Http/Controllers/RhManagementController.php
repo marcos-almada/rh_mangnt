@@ -170,16 +170,38 @@ class RhManagementController extends Controller
 
     public function delete($id)
     {
-    //
+        Gate::authorize('rh');
+
+        $id = decrypt($id);
+
+        $colaborador = User::findOrFail($id);
+
+        return View('colaboradores.delete-funcionarios-confirm', compact('colaborador'));
     }
 
     public function destroy($id)
     {
-    //
+        Gate::authorize('rh');
+
+        $id = decrypt($id);
+
+        $colaborador = User::findOrFail($id);
+
+        $colaborador->delete();
+
+        return redirect()->route('funcionarios.index')->with('success', 'Colaborador RH excluído com sucesso.');
     }
 
     public function restore($id)
     {
-//
+        Gate::authorize('rh');
+
+        $id = decrypt($id);
+
+        $colaborador = User::withTrashed()->findOrFail($id);
+
+        $colaborador->restore();
+
+        return redirect()->route('funcionarios.index')->with('success', 'Colaborador RH restaurado com sucesso.');
     }
 }

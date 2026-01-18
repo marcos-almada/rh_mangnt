@@ -79,10 +79,14 @@
                                                 <i class="fa-regular fa-trash-can me-1"></i> Excluir
                                             </a>
                                         @else
-                                            <a href="{{ route('funcionarios.restore', $colaborador->id) }}"
-                                                class="btn btn-sm btn-secondary-app">
-                                                <i class="fa-solid fa-trash-can-arrow-up me-1"></i> Restaurar
-                                            </a>
+                                            <form action="{{ route('funcionarios.restore', encrypt($colaborador->id)) }}" method="POST">
+                                                @csrf
+                                                @method('PATCH')
+
+                                                <button type="submit" class="btn btn-sm btn-secondary-app" title="Restaurar">
+                                                    <i class="fas fa-trash-restore"></i> Restaurar
+                                                </button>
+                                            </form>
                                         @endempty
                                     </div>
                                 </td>

@@ -56,7 +56,7 @@ Route::middleware('auth')->group(function () {
     // 5. Funcionários (Gestão feita pelo RH)
     Route::get('/funcionarios/{id}/delete', [RhManagementController::class, 'delete'])->name('funcionarios.delete');
     Route::resource('funcionarios', RhManagementController::class);
-
+    Route::patch('/funcionarios/{id}/restore', [RhManagementController::class, 'restore'])->name('funcionarios.restore');
 
     // 6. Colaboradores (Visão do Admin)
     Route::get('/colaboradores/{id}/delete', [ColaboratorsController::class, 'delete'])->name('colaboradores.delete');
