@@ -41,5 +41,11 @@ class AppServiceProvider extends ServiceProvider
                 ? Response::allow()
                 : Response::deny('Você não tem permissão para acessar esta página.');
         });
+
+        Gate::define('colaborador', function ($user) {
+            return $user->role === 'colaborador'
+                ? Response::allow()
+                : Response::deny('Você não tem permissão para acessar esta página.');
+        });
     }
 }

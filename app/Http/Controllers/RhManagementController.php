@@ -155,17 +155,16 @@ class RhManagementController extends Controller
             return redirect()->route('home');
         }
 
-        $colaboradores = User::with('detail','department')
+        $colaborador = User::with('detail','department')
             ->where('id', $id)
             ->first();
 
         // verificar se o colaborador existe
-        if (!$colaboradores) {
+        if (!$colaborador) {
             return abort(404, 'Colaborador não encontrado.');
         }
 
-        return view('colaboradores.show-details', compact('colaboradores'));
-
+        return view('colaboradores.show-details', compact('colaborador'));
     }
 
     public function delete($id)

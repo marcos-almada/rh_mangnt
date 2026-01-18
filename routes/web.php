@@ -32,7 +32,7 @@ Route::middleware('auth')->group(function () {
 
             return redirect()->route('funcionarios.index'); // Redirecionei para a lista de funcionários (exemplo)
         } else {
-            dd('Painel do Colaborador (Minha conta, holerites, etc)');
+            return redirect()->route('colaborador.home');
         }
     })->name('home');
 
@@ -67,6 +67,9 @@ Route::middleware('auth')->group(function () {
 
     // 7. Área do Admin
     Route::get('/admin/home', [AdminController::class, 'index'])->name('admin.home');
+
+    // 8. colaborador - home
+    Route::get('/funcionario', [ColaboratorsController::class, 'home'])->name('colaborador.home');
 
 });
 

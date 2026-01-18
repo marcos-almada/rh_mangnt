@@ -35,17 +35,16 @@ class ColaboratorsController extends Controller
             return redirect()->route('home');
         }
 
-        $colaboradores = User::with('detail','department')
+        $colaborador = User::with('detail','department')
             ->where('id', $id)
             ->first();
 
         // verificar se o colaborador existe
-        if (!$colaboradores) {
+        if (!$colaborador) {
             return abort(404, 'Colaborador não encontrado.');
         }
 
-        return view('colaboradores.show-details', compact('colaboradores'));
-
+        return view('colaboradores.show-details', compact('colaborador'));
     }
 
     public function delete($id)
@@ -93,5 +92,17 @@ class ColaboratorsController extends Controller
         $colaborador->restore();
 
         return redirect()->route('colaboradores.index')->with('success', 'Colaborador restaurado com sucesso.');
+    }
+
+    public function home()
+    {
+        Gate::authorize('colaborador');
+
+        // buscar os dados do colaborador autenticado
+        $colaborador = User::with('detail','department')
+           ->where('id', Auth::user()->id)
+           ->first();
+
+        return view('colaboradores.show-details', compact('colaborador'));
     }
 }

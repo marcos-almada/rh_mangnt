@@ -11,21 +11,21 @@
 
                 <div class="col">
 
-                    <p>Nome: <strong>{{ $colaboradores->name }}</strong></p>
-                    <p>Email: <strong>{{ $colaboradores->email }}</strong></p>
-                    <p>Função: <strong>{{ $colaboradores->role }}</strong></p>
+                    <p>Nome: <strong>{{ $colaborador->name }}</strong></p>
+                    <p>Email: <strong>{{ $colaborador->email }}</strong></p>
+                    <p>Função: <strong>{{ $colaborador->role }}</strong></p>
                     <p>Permissões: </p>
 
                     <!-- permissions -->
                     <ul>
-                        @foreach ($colaboradores->permissions as $permission)
+                        @foreach ($colaborador->permissions as $permission)
                             <li>{{ $permission}}</li>
                         @endforeach
                     </ul>
 
-                    <p>Departamento: <strong>{{ $colaboradores->department->name ?? 'N/A' }}</strong></p>
+                    <p>Departamento: <strong>{{ $colaborador->department->name ?? 'N/A' }}</strong></p>
                     <p>Ativo:
-                        @empty($colaboradores->email_verified_at)
+                        @empty($colaborador->email_verified_at)
                             <span class="badge bg-danger">Não</span>
                         @else
                             <span class="badge bg-success">Sim</span>
@@ -34,17 +34,20 @@
                 </div>
 
                 <div class="col">
-                    <p>Endereço: <strong>{{ $colaboradores->detail->address ?? 'N/A' }}</strong></p>
-                    <p>CEP: <strong>{{ $colaboradores->detail->cep ?? 'N/A' }}</strong></p>
-                    <p>Cidade: <strong>{{ $colaboradores->detail->city ?? 'N/A' }}</strong></p>
-                    <p>Telefone: <strong>{{ $colaboradores->detail->phone ?? 'N/A' }}</strong></p>
-                    <p>Data de admissão: <strong>{{ $colaboradores->detail->admission_date ?? 'N/A' }}</strong></p>
-                    <p>Salário: <strong>{{ $colaboradores->detail->salary ?? 'N/A' }}</strong></p>
+                    <p>Endereço: <strong>{{ $colaborador->detail->address ?? 'N/A' }}</strong></p>
+                    <p>CEP: <strong>{{ $colaborador->detail->cep ?? 'N/A' }}</strong></p>
+                    <p>Cidade: <strong>{{ $colaborador->detail->city ?? 'N/A' }}</strong></p>
+                    <p>Telefone: <strong>{{ $colaborador->detail->phone ?? 'N/A' }}</strong></p>
+                    <p>Data de admissão: <strong>{{ $colaborador->detail->admission_date ?? 'N/A' }}</strong></p>
+                    <p>Salário: <strong>{{ $colaborador->detail->salary ?? 'N/A' }}</strong></p>
                 </div>
             </div>
         </div>
 
-        <a onclick="window.history.back()" class="btn btn-app btn-secondary-app"><i class="fas fa-arrow-left me-2"></i>Voltar</a>
+        @if ($colaborador->role != 'colaborador')
+             <a onclick="window.history.back()" class="btn btn-app btn-secondary-app"><i class="fas fa-arrow-left me-2"></i>Voltar</a>
+        @endif
+
 
     </div>
 
