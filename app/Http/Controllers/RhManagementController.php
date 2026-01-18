@@ -203,5 +203,6 @@ class RhManagementController extends Controller
         $colaborador->restore();
 
         return redirect()->route('funcionarios.index')->with('success', 'Colaborador RH restaurado com sucesso.');
+
     }
 }

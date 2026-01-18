@@ -69,7 +69,7 @@
                                                 <i class="fa-regular fa-trash-can me-1"></i> Excluir
                                             </a>
                                         @else
-                                            <form action="{{ route('colaboradores.restore', $colaborador->id) }}" method="POST">
+                                            <form action="{{ route('colaboradores.restore', encrypt($colaborador->id) }}" method="POST">
                                                 @csrf
                                                 @method('PATCH')
 
