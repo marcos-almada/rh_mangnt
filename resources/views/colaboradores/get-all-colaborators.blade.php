@@ -8,9 +8,14 @@
         @if ($colaboradores->count() == 0)
             <div class="text-center my-5">
                 <p>Nenhum colaborador encontrado.</p>
-                <a href="{{ route('funcionarios.create') }}" class="btn btn-app btn-primary-app">Adicionar novo colaborador</a>
+                <a href="{{ route('funcionarios.create') }}" class="btn btn-app btn-primary-app">Adicionar novo
+                    colaborador</a>
             </div>
         @else
+            <div class="mb-3">
+                <a href="{{ route('funcionarios.create') }}" class="btn btn-app btn-primary-app">Adicionar novo
+                    colaborador</a>
+            </div>
             <div class="table-responsive">
 
                 <table class="table table-hover text-nowrap align-middle" id="table">

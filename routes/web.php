@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\ColaboratorsController;
 use App\Http\Controllers\ConfirmAccountController;
 use App\Http\Controllers\DepartmentController;
@@ -26,7 +27,7 @@ Route::middleware('auth')->group(function () {
 
         if ($role === 'admin') {
 
-            dd('Painel do Admin');
+            return redirect()->route('admin.home');
         } elseif ($role === 'rh') {
 
             return redirect()->route('funcionarios.index'); // Redirecionei para a lista de funcionários (exemplo)
@@ -63,6 +64,9 @@ Route::middleware('auth')->group(function () {
 
     Route::resource('colaboradores', ColaboratorsController::class)
         ->only(['index', 'show', 'destroy']);
+
+    // 7. Área do Admin
+    Route::get('/admin/home', [AdminController::class, 'index'])->name('admin.home');
 
 });
 

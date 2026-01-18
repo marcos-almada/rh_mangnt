@@ -82,7 +82,7 @@ class RHUserController extends Controller
         ]);
 
         // enviar email de confirmação de conta
-        Mail::to($user->email)->send(new ConfirmAccountEmail(route('confirm-account', $token)));
+        Mail::to($user->email)->send(new ConfirmAccountEmail(route('confirm-account.show', $token)));
 
         return redirect()->route('rh-users.index')->with('success', 'Colaborador RH criado com sucesso.');
     }

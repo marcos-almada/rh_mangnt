@@ -6,6 +6,9 @@ use App\Models\Department;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Str;
+use App\Mail\ConfirmAccountEmail;
 
 class RhManagementController extends Controller
 {
@@ -40,7 +43,52 @@ class RhManagementController extends Controller
 
     public function store(Request $request)
     {
-//
+        Gate::authorize('rh');
+
+        // validação dos dados do formulário
+        $request->validate([
+            'name' => 'required|string|min:3|max:255',
+            'email' => 'required|string|email|max:255|unique:users',
+            'select_department' => 'nullable|exists:departments,id',
+            'address' => 'required|string|max:255',
+            'cep' => 'required|string|max:10',
+            'city' => 'required|string|max:50',
+            'phone' => 'required|string|max:20',
+            'salary' => 'required|decimal:2',
+            'admission_date' => 'required|date',
+        ]);
+
+        // verificar se o departamento selecionado maior que 2 (RH e Admin sao 1 e 2)
+        if ($request->select_department <= 2) {
+            return redirect()->route('home');
+        }
+
+        // criação do token de confirmação
+        $token = Str::random(60);
+
+        // criação do usuário e detalhes associados
+        $user = User::create([
+            'name' => $request->name,
+            'email' => $request->email,
+            'confirmation_token' => $token,
+            'role' => 'colaborador',
+            'department_id' => $request->select_department,
+            'permissions' => ["colaborador"],
+        ]);
+
+        $user->detail()->create([
+            'address' => $request->address,
+            'cep' => $request->cep,
+            'city' => $request->city,
+            'phone' => $request->phone,
+            'salary' => $request->salary,
+            'admission_date' => $request->admission_date,
+        ]);
+
+        // enviar email de confirmação de conta
+        Mail::to($user->email)->send(new ConfirmAccountEmail(route('confirm-account.show', $token)));
+
+        return redirect()->route('funcionarios.index')->with('success', 'Colaborador criado com sucesso.');
     }
 
     public function edit($id)
