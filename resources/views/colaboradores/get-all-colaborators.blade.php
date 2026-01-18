@@ -74,12 +74,12 @@
                                                 class="btn btn-sm btn-edit">
                                                 <i class="fas fa-eye me-1"></i> Detalhes
                                             </a>
-                                            <a href="{{ route('colaboradores.delete', encrypt($colaborador->id)) }}"
+                                            <a href="{{ route('funcionarios.delete', encrypt($colaborador->id)) }}"
                                                 class="btn btn-sm btn-delete">
                                                 <i class="fa-regular fa-trash-can me-1"></i> Excluir
                                             </a>
                                         @else
-                                            <a href="{{ route('colaboradores.restore', $colaborador->id) }}"
+                                            <a href="{{ route('funcionarios.restore', $colaborador->id) }}"
                                                 class="btn btn-sm btn-secondary-app">
                                                 <i class="fa-solid fa-trash-can-arrow-up me-1"></i> Restaurar
                                             </a>

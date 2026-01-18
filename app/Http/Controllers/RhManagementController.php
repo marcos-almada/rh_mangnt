@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use App\Mail\ConfirmAccountEmail;
+use Illuminate\Support\Facades\Auth;
 
 class RhManagementController extends Controller
 {
@@ -105,7 +106,66 @@ class RhManagementController extends Controller
 
     public function update(Request $request, $id)
     {
-//
+        Gate::authorize('rh');
+
+        $id = decrypt($id);
+
+        $colaborador = User::findOrFail($id);
+
+        // validação dos dados do formulário
+        $request->validate([
+            'select_department' => 'required|exists:departments,id',
+            'address' => 'required|string|max:255',
+            'cep' => 'required|string|max:10',
+            'city' => 'required|string|max:50',
+            'phone' => 'required|string|max:20',
+            'salary' => 'required|decimal:2',
+            'admission_date' => 'required|date',
+        ]);
+
+        // atualização do departamento do colaborador
+        $colaborador->update([
+            'department_id' => $request->select_department,
+        ]);
+
+        // atualização dos detalhes do colaborador RH, na tabela user_details
+        $colaborador->detail->update([
+            'address' => $request->address,
+            'cep' => $request->cep,
+            'city' => $request->city,
+            'phone' => $request->phone,
+            'salary' => $request->salary,
+            'admission_date' => $request->admission_date,
+        ]);
+
+
+
+        return redirect()->route('funcionarios.index')->with('success', 'Colaborador atualizado com sucesso.');
+    }
+
+    public function show($id)
+    {
+        // verificar se o usuario tem permisao de adm
+        Gate::authorize('rh');
+
+        $id = decrypt($id);
+
+        // verificar se  o ID é de algum colaborador autenticado - nao pode ver detalhes dele mesmo
+        if (Auth::user()->id == $id) {
+            return redirect()->route('home');
+        }
+
+        $colaboradores = User::with('detail','department')
+            ->where('id', $id)
+            ->first();
+
+        // verificar se o colaborador existe
+        if (!$colaboradores) {
+            return abort(404, 'Colaborador não encontrado.');
+        }
+
+        return view('colaboradores.show-details', compact('colaboradores'));
+
     }
 
     public function delete($id)
