@@ -93,8 +93,14 @@ class RhManagementController extends Controller
 
     public function edit($id)
     {
-//
-//
+        Gate::authorize('rh');
+
+        $id = decrypt($id);
+
+        $colaborador = User::with('detail')->findOrFail($id);
+        $departments = Department::where('id', '>', 2)->get();
+
+        return view('colaboradores.edit-colaborator', compact('colaborador', 'departments'));
     }
 
     public function update(Request $request, $id)

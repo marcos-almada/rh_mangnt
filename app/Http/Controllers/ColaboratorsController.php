@@ -26,7 +26,7 @@ class ColaboratorsController extends Controller
     public function show($id)
     {
         // verificar se o usuario tem permisao de adm
-        Gate::authorize('admin');
+        Gate::authorize('admin', 'rh');
 
         $id = decrypt($id);
 
@@ -51,7 +51,7 @@ class ColaboratorsController extends Controller
     public function delete($id)
     {
         // verificar se o usuario tem permisao de adm
-        Gate::authorize('admin');
+        Gate::authorize('admin', 'rh');
 
         $id = decrypt($id);
 
@@ -67,7 +67,7 @@ class ColaboratorsController extends Controller
     public function destroy($id)
     {
         // verificar se o usuario tem permisao de adm
-        Gate::authorize('admin');
+        Gate::authorize('admin', 'rh');
 
         $id = decrypt($id);
 
@@ -85,7 +85,7 @@ class ColaboratorsController extends Controller
     public function restore($id)
     {
         // verificar se o usuario tem permisao de adm
-        Gate::authorize('admin');
+        Gate::authorize('admin', 'rh');
 
         $id = decrypt($id);
 

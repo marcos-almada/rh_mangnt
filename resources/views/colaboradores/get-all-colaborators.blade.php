@@ -66,7 +66,11 @@
                                     <div class="d-flex gap-2 justify-content-end">
 
                                         @empty($colaborador->deleted_at)
-                                            <a href="{{ route('colaboradores.show', encrypt($colaborador->id)) }}"
+                                            <a href="{{ route('funcionarios.edit', encrypt($colaborador->id)) }}"
+                                                class="btn btn-sm btn-secondary-app">
+                                                <i class="fas fa-edit me-1"></i> Editar
+                                            </a>
+                                            <a href="{{ route('funcionarios.show', encrypt($colaborador->id)) }}"
                                                 class="btn btn-sm btn-edit">
                                                 <i class="fas fa-eye me-1"></i> Detalhes
                                             </a>
@@ -80,18 +84,6 @@
                                                 <i class="fa-solid fa-trash-can-arrow-up me-1"></i> Restaurar
                                             </a>
                                         @endempty
-
-                                        {{-- 2 opeção --}}
-                                        {{-- form para deletar
-                                        <form action="{{ route('colaboradores.destroy', $colaborador->id) }}"
-                                            method="POST"
-                                            onsubmit="return confirm('Tem certeza que deseja excluir?');">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" class="btn btn-sm btn-delete">
-                                                <i class="fa-regular fa-trash-can me-1"></i> Excluir
-                                            </button>
-                                        </form> --}}
                                     </div>
                                 </td>
                             </tr>
