@@ -31,6 +31,8 @@ class AdminController extends Controller
                 return $colaborador->detail->salary;
             });
 
+        $data['total_salarios'] = 'R$ ' . number_format($data['total_salarios'], 2, ',', '.');
+
         // total de colaboradores por departamento
         $data['total_colaboradores_departamento'] = User::withoutTrashed()
             ->with('department')
@@ -58,8 +60,7 @@ class AdminController extends Controller
             });
 
 
-        dd($data);
         // display admin home page
-        return view('home');
+        return view('home' , compact('data'));
     }
 }
