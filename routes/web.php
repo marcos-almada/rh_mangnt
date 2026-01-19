@@ -52,6 +52,7 @@ Route::middleware('auth')->group(function () {
     // 4. Usuários do RH (Gestores de RH)
     Route::get('/rh-users/{id}/delete', [RHUserController::class, 'delete'])->name('rh-users.delete');
     Route::resource('rh-users', RHUserController::class);
+    Route::patch('/rh-users/{id}/restore', [RHUserController::class, 'restore'])->name('rh-users.restore');
 
 
     // 5. Funcionários (Gestão feita pelo RH)

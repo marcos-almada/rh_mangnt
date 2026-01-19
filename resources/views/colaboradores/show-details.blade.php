@@ -44,7 +44,7 @@
             </div>
         </div>
 
-        @if ($colaborador->role != 'colaborador')
+        @if (Auth::user()->role != 'colaborador')
              <a onclick="window.history.back()" class="btn btn-app btn-secondary-app"><i class="fas fa-arrow-left me-2"></i>Voltar</a>
         @endif
 
