@@ -53,11 +53,16 @@ class AdminController extends Controller
             ->map(function ($department) {
                 return [
                     'department' => $department->first()->department->name ?? 'Sem Departamento',
-                    'total_salary' => $department->sum(function ($colaborador) {
+                    'total' => $department->sum(function ($colaborador) {
                         return $colaborador->detail->salary;
                     })
                 ];
             });
+
+        $data['total_salarios_departamento'] = $data['total_salarios_departamento']->map(function ($item) {
+            $item['total'] = 'R$ ' . number_format($item['total'], 2, ',', '.');
+            return $item;
+        });
 
 
         // display admin home page
