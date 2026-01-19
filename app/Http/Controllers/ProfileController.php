@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -73,4 +74,28 @@ class ProfileController extends Controller
         return redirect()->back()->with('success_change_data', 'Dados do usuário atualizados com sucesso.');
     }
 
+    public function updateUserAddress(Request $request)
+    {
+        // validar formulário
+        $request->validate([
+            'address' => 'required|min:3|max:100',
+            'cep' => 'required|min:8|max:10',
+            'city' => 'required|min:3|max:50',
+            'phone' => 'required|min:8|max:20',
+        ]);
+
+        // buscar o detalhe do usuário autenticado
+        $user = User::with('detail')->findOrFail($request->user()->id);
+
+        // Atualizar os dados de endereço do usuário no banco de dados
+        $user->detail()->update([
+            'address' => $request->address,
+            'cep' => $request->cep,
+            'city' => $request->city,
+            'phone' => $request->phone,
+        ]);
+
+
+        return redirect()->back()->with('success_change_address', 'Dados atualizados com sucesso.');
+    }
 }

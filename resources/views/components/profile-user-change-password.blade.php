@@ -1,7 +1,8 @@
-<div class="col-3">
+<div class="col-4">
     <div class="border p-5 shadow-sm">
         <form action="{{ route('user.profile.update-password') }}" method="post">
             @csrf
+            @method('PUT')
 
             <h3>Alterar senha</h3>
 

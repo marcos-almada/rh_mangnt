@@ -39,8 +39,9 @@ Route::middleware('auth')->group(function () {
 
     // 2. Perfil do Usuário
     Route::get('/profile', [ProfileController::class, 'index'])->name('user.profile');
-    Route::post('/profile/update-password', [ProfileController::class, 'updatePassword'])->name('user.profile.update-password');
-    Route::post('/profile/update-data', [ProfileController::class, 'updateUserData'])->name('user.profile.update-user-data');
+    Route::put('/profile/update-data', [ProfileController::class, 'updateUserData'])->name('user.profile.update-user-data');
+    Route::put('/profile/update-address', [ProfileController::class, 'updateUserAddress'])->name('user.profile.update-user-address');
+    Route::put('/profile/update-password', [ProfileController::class, 'updatePassword'])->name('user.profile.update-password');
 
 
     // 3. Departamentos
