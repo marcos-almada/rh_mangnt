@@ -16,6 +16,9 @@
 
                 <x-profile-user-change-data />
 
+                {{-- component: address --}}
+                <x-profile-user-change-address />
+
             </div>
         </div>
 
